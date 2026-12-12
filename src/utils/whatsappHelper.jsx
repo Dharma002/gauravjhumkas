@@ -1,4 +1,4 @@
-const SELLER_PHONE = "917302366146"; // Enter your 10-digit WhatsApp number with 91
+const SELLER_PHONE = "917302361046"; // Enter your 10-digit WhatsApp number with 91
 
 export const orderSingleProductOnWhatsApp = (product) => {
   const message =
