@@ -26,7 +26,7 @@ export default function ContactPage() {
 
   const handleSend = (e) => {
     e.preventDefault();
-    const text = `Hello Gaurav Jhumkas!\n*Name:* ${name || "Customer"}\n*Topic:* ${topic}\n*Message:* ${msg}`;
+    const text = `Hello The Garv Store!\n*Name:* ${name || "Customer"}\n*Topic:* ${topic}\n*Message:* ${msg}`;
     openGeneralWhatsAppQuery(text);
   };
 
@@ -47,7 +47,7 @@ export default function ContactPage() {
           </span>
 
           <h1 className="animate-hero-2 font-serif text-3xl sm:text-5xl font-bold">
-            Contact <span className="text-amber-300">Gaurav Jhumkas</span>
+            Contact <span className="text-amber-300">The Garv Store</span>
           </h1>
 
           <p className="animate-hero-3 text-xs sm:text-base text-amber-100/85 max-w-xl mx-auto leading-relaxed">

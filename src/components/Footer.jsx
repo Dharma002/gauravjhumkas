@@ -54,7 +54,7 @@ export default function Footer() {
 
                   <div>
                     <span className="font-serif text-xl font-bold tracking-wide text-white group-hover:text-amber-300 transition-colors block leading-none">
-                      GAURAV JHUMKAS
+                      THE GARV STORE
                     </span>
                     <div className="flex items-center gap-1.5 mt-1.5">
                       <span className="h-[1px] w-3 bg-[#C59B27]" />

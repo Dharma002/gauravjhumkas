@@ -65,7 +65,7 @@ export default function AboutPage() {
             <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
               My passion for artificial jewellery and traditional Indian
               craftsmanship gave birth to{" "}
-              <strong className="text-stone-900">Gaurav Jhumkas</strong>. I
+              <strong className="text-stone-900">The Garv Store</strong>. I
               believe a beautiful pair of jhumkas can instantly elevate any
               simple kurti, saree, or festive lehenga into a royal look—without
               the need for heavy gold or expensive showroom visits.
