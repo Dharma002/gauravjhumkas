@@ -80,7 +80,7 @@ export default function Navbar({ searchQuery, setSearchQuery }) {
               <div className="flex flex-col justify-center">
                 <div className="flex items-center gap-1.5">
                   <span className="font-serif text-lg sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-[#6B1D2F] via-[#8E263E] to-[#6B1D2F] bg-clip-text text-transparent leading-none">
-                    GAURAV JHUMKAS
+                    THE GARV STORE
                   </span>
                   <Sparkles className="w-3.5 h-3.5 text-[#C59B27] hidden sm:inline animate-pulse" />
                 </div>

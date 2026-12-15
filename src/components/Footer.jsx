@@ -172,7 +172,7 @@ export default function Footer() {
       {/* Bottom Copyright Bar */}
       <div className="relative z-10 border-t border-amber-300/15 bg-black/25 py-4 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-amber-100/60">
-          <p>© {new Date().getFullYear()} Gaurav Jhumkas. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} The Garv Store. All rights reserved.</p>
           <p className="inline-flex items-center gap-1 text-amber-200/75">
             Crafted with <Heart className="w-3.5 h-3.5 text-rose-400 fill-current" /> for Jhumka Lovers
           </p>

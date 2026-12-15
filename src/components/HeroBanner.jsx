@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, ArrowRight, Sparkles, Star, ShieldCheck } from "lucide-react";
 import { openGeneralWhatsAppQuery } from "../utils/whatsappHelper";
+import { PRODUCTS } from "../data/products";
 import Tilt3DCard from "./Tilt3DCard";
 import GoldenParticles from "./GoldenParticles";
 
@@ -10,14 +11,35 @@ import wal2 from "../assets/wal2.png";
 import wal3 from "../assets/wal3.png";
 
 const HERO_BACKGROUNDS = [
-  { src: wal1, alt: "Gaurav Jhumkas Collection 1" },
-  { src: wal2, alt: "Gaurav Jhumkas Collection 2" },
-  { src: wal3, alt: "Gaurav Jhumkas Collection 3" },
+  { src: wal1, alt: "The Garv Store Collection 1" },
+  { src: wal2, alt: "The Garv Store Collection 2" },
+  { src: wal3, alt: "The Garv Store Collection 3" },
 ];
 
 export default function HeroBanner() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
 
+  // Sabhi products ki saari images ko ek loop list me taiyar karein
+  const showcaseSlides = useMemo(() => {
+    return PRODUCTS.flatMap((product) => {
+      const imgList =
+        product.images && product.images.length > 0
+          ? product.images
+          : [product.image];
+
+      return imgList.map((imgSrc) => ({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        badge: product.badge || "MOST LOVED",
+        weight: product.weight ? product.weight.split("(")[0].trim() : "14g",
+        image: imgSrc,
+      }));
+    });
+  }, []);
+
+  // Background slideshow timer
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_BACKGROUNDS.length);
@@ -25,6 +47,25 @@ export default function HeroBanner() {
 
     return () => clearInterval(timer);
   }, []);
+
+  // Right 3D Card me sabhi product images ka continuous loop timer
+  useEffect(() => {
+    if (showcaseSlides.length <= 1) return;
+
+    const cardTimer = setInterval(() => {
+      setActiveCardIndex((prev) => (prev + 1) % showcaseSlides.length);
+    }, 2500);
+
+    return () => clearInterval(cardTimer);
+  }, [showcaseSlides.length]);
+
+  const activeItem = showcaseSlides[activeCardIndex] || {
+    name: "Chandbali Silver Jhumka",
+    price: 199,
+    badge: "MOST LOVED",
+    weight: "14g",
+    image: "/products/card7.jpeg",
+  };
 
   return (
     <section className="relative overflow-hidden bg-[#4A111F] text-white perspective-1000">
@@ -61,8 +102,11 @@ export default function HeroBanner() {
         {/* Left Staggered Hero Content */}
         <div className="space-y-5">
           <span className="animate-hero-1 auto-shine inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#4A111F]/55 backdrop-blur-xs border border-amber-300/45 text-amber-100 text-xs font-semibold tracking-wider uppercase shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-spin" style={{ animationDuration: "6s" }} />
-            Festive & Wedding Collection • Starting ₹149
+            <Sparkles
+              className="w-3.5 h-3.5 text-amber-300 animate-spin"
+              style={{ animationDuration: "6s" }}
+            />
+            Festive & Wedding Collection • Starting ₹99
           </span>
 
           <h2 className="animate-hero-2 font-serif text-3xl sm:text-5xl font-bold leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
@@ -113,7 +157,7 @@ export default function HeroBanner() {
           </div>
         </div>
 
-        {/* Right 3D Multi-Layered Levitating Stage */}
+        {/* Right 3D Multi-Layered Levitating Stage (All Products Loop) */}
         <div className="hidden md:flex justify-center lg:justify-end relative preserve-3d">
           {/* Dual Counter-Rotating 3D Golden Orbit Rings */}
           <div className="animate-orbit-3d absolute w-[430px] h-[430px] rounded-full border-2 border-dashed border-amber-300/55 pointer-events-none" />
@@ -121,18 +165,38 @@ export default function HeroBanner() {
 
           {/* Continuous 3D Levitating + Interactive Mouse-Tilt Card */}
           <Tilt3DCard maxTilt={16} className="animate-levitate-3d">
-            <div className="relative w-80 h-96 rounded-3xl overflow-visible border-4 border-amber-300/60 shadow-[0_28px_55px_rgba(0,0,0,0.55)] bg-stone-900 preserve-3d group">
-              <div className="w-full h-full rounded-[20px] overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80"
-                  alt="Featured Silver Jhumka"
-                  className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <Link
+              to="/shop"
+              className="block relative w-80 h-96 rounded-3xl overflow-visible border-4 border-amber-300/60 shadow-[0_28px_55px_rgba(0,0,0,0.55)] bg-stone-900 preserve-3d group"
+            >
+              <div className="relative w-full h-full rounded-[20px] overflow-hidden perspective-1000">
+                {showcaseSlides.map((slide, idx) => {
+                  const isActive = idx === activeCardIndex;
+                  return (
+                    <img
+                      key={`${slide.id}-${idx}`}
+                      src={slide.image}
+                      alt={slide.name}
+                      style={{
+                        transition:
+                          "opacity 750ms ease-in-out, transform 900ms cubic-bezier(0.22, 1, 0.36, 1)",
+                        transform: isActive
+                          ? "perspective(900px) rotateY(0deg) scale(1.02)"
+                          : "perspective(900px) rotateY(22deg) scale(0.92)",
+                      }}
+                      className={`absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 ${
+                        isActive
+                          ? "opacity-100 z-10"
+                          : "opacity-0 z-0 pointer-events-none"
+                      }`}
+                    />
+                  );
+                })}
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
               </div>
 
               {/* 3D Popped-Out Top-Left Floating Pill */}
-              <div className="animate-pill-3d pop-z-40 absolute -top-4 -left-6 bg-[#FAF7F2] text-stone-900 px-3.5 py-2 rounded-2xl shadow-xl border border-amber-300 flex items-center gap-2">
+              <div className="animate-pill-3d pop-z-40 absolute -top-4 -left-6 bg-[#FAF7F2] text-stone-900 px-3.5 py-2 rounded-2xl shadow-xl border border-amber-300 flex items-center gap-2 z-20">
                 <div className="w-7 h-7 rounded-full bg-amber-100 text-[#C59B27] flex items-center justify-center">
                   <Star className="w-4 h-4 fill-current" />
                 </div>
@@ -144,22 +208,27 @@ export default function HeroBanner() {
                 </div>
               </div>
 
-              {/* 3D Popped-Out Bottom-Right Tag */}
-              <div className="pop-z-40 absolute -bottom-4 -right-5 bg-[#C59B27] text-stone-950 px-4 py-2 rounded-2xl shadow-xl font-extrabold text-xs flex items-center gap-1.5">
+              {/* 3D Popped-Out Bottom-Right Tag (Dynamic Product Weight) */}
+              <div className="pop-z-40 absolute -bottom-4 -right-5 bg-[#C59B27] text-stone-950 px-4 py-2 rounded-2xl shadow-xl font-extrabold text-xs flex items-center gap-1.5 z-20">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Featherlight 14g</span>
+                <span>Featherlight {activeItem.weight}</span>
               </div>
 
-              {/* 3D Popped-Out Card Caption */}
-              <div className="pop-z-25 absolute bottom-4 left-4 right-4">
-                <span className="inline-block bg-[#6B1D2F] text-amber-200 text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1">
-                  MOST LOVED
-                </span>
-                <p className="font-serif text-lg font-semibold text-white">
-                  Chandbali Silver Jhumka — ₹199
+              {/* 3D Popped-Out Dynamic Product Caption */}
+              <div className="pop-z-25 absolute bottom-4 left-4 right-4 z-20">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="inline-block bg-[#6B1D2F] text-amber-200 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                    {activeItem.badge}
+                  </span>
+                  <span className="text-[10px] font-semibold text-amber-200/90 bg-black/45 px-2 py-0.5 rounded-full">
+                    {activeCardIndex + 1} / {showcaseSlides.length}
+                  </span>
+                </div>
+                <p className="font-serif text-base sm:text-lg font-semibold text-white line-clamp-1">
+                  {activeItem.name} — ₹{activeItem.price}
                 </p>
               </div>
-            </div>
+            </Link>
           </Tilt3DCard>
         </div>
       </div>
